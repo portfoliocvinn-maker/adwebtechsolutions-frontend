@@ -5,3 +5,6 @@ React + Vite agency site. Node 22 recommended. Run `npm install`, copy `.env.exa
 Phase 2 includes responsive branding, hash-based page navigation, services, indicative pricing, six illustrative demo pages, quotation form, consent and a basic privacy notice. Metro is a concept, not an official client website. No real contact details are invented. Before launch, review the privacy notice, pricing, business contacts and demo content. Hash routes are not independently indexable; migrate to crawlable routes and add canonical URLs/sitemap when the domain is settled.
 
 Phase 3 adds real project links (owner supplied), CSS ambient background and `/#/admin`. The admin JWT stays in React memory; reloading signs out. Configure credentials on Railway only, never as VITE variables. Project monograms are illustrative, not screenshots.
+
+### Project homepage screenshots
+Place the supplied cropped WebP screenshots in `public/projects/` as `ownmymedicine.webp`, `owntag.webp`, and `portfoliocv.webp`. They appear in both homepage and portfolio cards. If an asset is unavailable, the card displays a local reconstructed homepage illustration. The screenshots should contain only website content, without browser or desktop chrome.
