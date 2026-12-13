@@ -19,3 +19,6 @@ Owner workspace adds Quotations, Invoices, Payments and live billing summary. Cr
 
 ## Phase 4.5 analytics
 The private Analytics sidebar module shows 3-, 6- or 12-month invoice and payment charts, data tables, aggregate CSV export, all-time closed-lead win rate and an action centre for overdue invoices, lead follow-ups and project deadlines. Amounts come from the backend; no fake data or profit estimates. Alerts are on-screen only, not automatic notifications. Requires corresponding backend release first; no new environment variables.
+
+## Phase 5: Customer portal
+The public footer links to #/customer. In the admin Customer portal section, choose an existing client, verify their email and generate an activation code. Share the code privately; the customer chooses a password and signs in. Customers can read their own project progress, published updates and HTTPS preview links, issued quotations/invoices with browser PDF printing, and recorded payments. No self-registration, direct online payment or customer quote acceptance yet. The owner retains control of billing. Login sessions are kept in memory. Requires corresponding backend release first. No new variables.

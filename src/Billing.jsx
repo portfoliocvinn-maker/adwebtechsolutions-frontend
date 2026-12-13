@@ -19,7 +19,7 @@ export function BillingSummary({api,token,onExpired,revision,onNavigate}){
  useEffect(()=>{const a=new AbortController();setError('');request(api,token,'billing/summary',undefined,a.signal).then(x=>{if(!a.signal.aborted)setData(x);}).catch(e=>{if(!a.signal.aborted){if(e.expired)onExpired(e.message);else setError(e.message);}});return()=>a.abort();},[api,token,revision]);
  return <section className="crm-panel"><h3>Billing overview</h3>{error?<p role="alert">{error}</p>:!data?<p>Loading billing totals…</p>:<div className="crm-stats">{[['Active quoted value',data.quoted,'quotations'],['Invoiced',data.invoiced,'invoices'],['Payments received',data.received,'payments'],['Outstanding',data.outstanding,'invoices']].map(([label,n,view])=><button className="crm-stat" key={label} onClick={()=>onNavigate(view)}><span>{label}</span><strong>{money(n)}</strong><small>View records ↗</small></button>)}</div>}</section>
 }
-function DocumentPrint({doc}){
+export function DocumentPrint({doc}){
  const print=()=>window.print();
  return <div className="billing-document-wrap"><div className="actions billing-no-print"><button className="btn primary" onClick={print}>Print / Save as PDF</button><p className="fine">Save the PDF, then attach it to an email or WhatsApp message. Review the document before sharing.</p></div><article className="billing-paper">
  <header className="billing-paper-head"><div><h2><b>AD</b>WebTechSolutions</h2><p className="billing-pre">{doc.issuerDetails}</p></div><div><h3>{doc.kind==='QUOTE'?'QUOTATION':'INVOICE'}</h3><strong>{doc.number}</strong><p>{states[doc.status]}</p></div></header>
