@@ -8,3 +8,5 @@ Phase 3 adds real project links (owner supplied), CSS ambient background and `/#
 
 ### Project homepage screenshots
 Place the supplied cropped WebP screenshots in `public/projects/` as `ownmymedicine.webp`, `owntag.webp`, and `portfoliocv.webp`. They appear in both homepage and portfolio cards. If an asset is unavailable, the card displays a local reconstructed homepage illustration. The screenshots should contain only website content, without browser or desktop chrome.
+
+Phase 4.1: dedicated owner workspace at `/#/admin`, real overview statistics, server-side search, status filtering, private notes and follow-up dates. Requires the corresponding backend PR. Merge backend first. No new environment variables.
