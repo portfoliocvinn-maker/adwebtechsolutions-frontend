@@ -1,6 +1,6 @@
 import React,{useEffect,useRef,useState} from 'react';
 const money=n=>Number(n||0).toLocaleString('en-IN',{style:'currency',currency:'INR',minimumFractionDigits:2,maximumFractionDigits:2});
-const today=()=>new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Kolkata',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
+const today=()=>{const p=Object.fromEntries(new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Kolkata',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date()).map(x=>[x.type,x.value]));return p.year+'-'+p.month+'-'+p.day;};
 const states={DRAFT:'Draft',ISSUED:'Issued',ACCEPTED:'Accepted',DECLINED:'Declined',VOID:'Void',UNPAID:'Unpaid',PARTIAL:'Part paid',PAID:'Paid'};
 const methods={UPI:'UPI',BANK_TRANSFER:'Bank transfer',CASH:'Cash',CARD:'Card',OTHER:'Other'};
 async function request(api,token,path,body,signal){
@@ -21,7 +21,7 @@ export function BillingSummary({api,token,onExpired,revision,onNavigate}){
 }
 function DocumentPrint({doc}){
  const print=()=>window.print();
- return <div className="billing-document-wrap"><div className="actions billing-no-print"><button className="btn primary" onClick={print}>Print / Save as PDF</button></div><article className="billing-paper">
+ return <div className="billing-document-wrap"><div className="actions billing-no-print"><button className="btn primary" onClick={print}>Print / Save as PDF</button><p className="fine">Save the PDF, then attach it to an email or WhatsApp message. Review the document before sharing.</p></div><article className="billing-paper">
  <header className="billing-paper-head"><div><h2><b>AD</b>WebTechSolutions</h2><p className="billing-pre">{doc.issuerDetails}</p></div><div><h3>{doc.kind==='QUOTE'?'QUOTATION':'INVOICE'}</h3><strong>{doc.number}</strong><p>{states[doc.status]}</p></div></header>
  {doc.status==='DRAFT'||doc.status==='VOID'?<div className="billing-watermark">{states[doc.status].toUpperCase()} — not a payable document</div>:null}
  <div className="billing-paper-meta"><div><small>PREPARED FOR</small><strong>{doc.businessName}</strong><p>{doc.contactName}<br/>{doc.email}</p></div><div><small>DOCUMENT DATE</small><strong>{doc.issueDate}</strong><small>{doc.kind==='QUOTE'?'VALID UNTIL':'DUE DATE'}</small><strong>{doc.dueDate||'Not specified'}</strong></div></div>
