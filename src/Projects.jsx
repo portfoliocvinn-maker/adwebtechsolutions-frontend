@@ -1,9 +1,6 @@
 import React,{useState} from 'react';
 
-const projects=[
- {name:'OwnMyMedicine',domain:'ownmymedicine.in',slug:'ownmymedicine',theme:'medicine',alt:'OwnMyMedicine homepage showing online medicine ordering and doorstep delivery'},
- {name:'OwnTag',domain:'owntag.in',slug:'owntag',theme:'tag',alt:'OwnTag homepage featuring a vehicle QR tag and contact options'},
- {name:'PortfolioCV',domain:'portfoliocv.in',slug:'portfoliocv',theme:'cv',alt:'PortfolioCV homepage showing career tools and a portfolio preview'}];
+import {useSiteContent} from './siteContent.js';
 
 // Reconstructed preview remains available if the supplied screenshot has not been uploaded yet.
 function HomepageIllustration({project}){
@@ -22,8 +19,8 @@ function ProjectPreview({project}){
  const [missing,setMissing]=useState(false);
  return <a className="project-visual screenshot-preview" href={'https://'+project.domain} target="_blank" rel="noopener noreferrer" aria-label={'Visit '+project.name}>
   <div className="project-browser" aria-hidden="true"><i/><i/><i/><span>{project.domain}</span></div>
-  <div className="project-screen">{missing?<HomepageIllustration project={project}/>:<img src={'/projects/'+project.slug+'.webp'} alt={project.alt} width="1265" height="641" loading="lazy" decoding="async" onError={()=>setMissing(true)}/>}</div>
+  <div className="project-screen">{missing||!project.image?(['ownmymedicine','owntag','portfoliocv'].includes(project.slug)?<HomepageIllustration project={project}/>:<div className="cms-generic-preview"><strong>{project.name}</strong><small>Visit the live website ↗</small></div>):<img src={project.image} alt={project.alt} width="1265" height="641" loading="lazy" decoding="async" onError={()=>setMissing(true)}/>}</div>
   <span className="preview-visit" aria-hidden="true">Visit website ↗</span>
  </a>;
 }
-export function ProjectCards(){return <div className="cards real-projects">{projects.map(p=><article className="card project-card" key={p.domain}><ProjectPreview project={p}/><div className="project-info"><small>LIVE WEBSITE</small><h3>{p.name}</h3><p>{p.domain}</p><a className="arrow" href={'https://'+p.domain} target="_blank" rel="noopener noreferrer">Visit website ↗</a></div></article>)}</div>}
+export function ProjectCards(){const {projects}=useSiteContent();return <div className="cards real-projects">{projects.map(p=><article className="card project-card" key={p.domain}><ProjectPreview key={p.image} project={p}/><div className="project-info"><small>LIVE WEBSITE</small><h3>{p.name}</h3><p>{p.domain}</p><a className="arrow" href={'https://'+p.domain} target="_blank" rel="noopener noreferrer">Visit website ↗</a></div></article>)}</div>}

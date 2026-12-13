@@ -10,3 +10,6 @@ Phase 3 adds real project links (owner supplied), CSS ambient background and `/#
 Place the supplied cropped WebP screenshots in `public/projects/` as `ownmymedicine.webp`, `owntag.webp`, and `portfoliocv.webp`. They appear in both homepage and portfolio cards. If an asset is unavailable, the card displays a local reconstructed homepage illustration. The screenshots should contain only website content, without browser or desktop chrome.
 
 Phase 4.1: dedicated owner workspace at `/#/admin`, real overview statistics, server-side search, status filtering, private notes and follow-up dates. Requires the corresponding backend PR. Merge backend first. No new environment variables.
+
+## Phase 4.3: Website content management
+Sign in to the owner workspace and open Website content. Edit portfolio projects, demo pages, services, pricing and genuine testimonials. Draft edits live in the current browser view until Publish changes is confirmed; navigating away discards unsaved drafts. Existing hardcoded content is the initial template. Upload PNG/JPEG/WebP screenshots (browser compresses to WebP), or enter an HTTPS image URL. The published site fetches the CMS snapshot on page navigation or reload, with a visible stale-content notice on failure. Requires the corresponding backend release. No additional environment variables.
