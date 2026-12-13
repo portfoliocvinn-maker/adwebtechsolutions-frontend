@@ -16,3 +16,6 @@ Sign in to the owner workspace and open Website content. Edit portfolio projects
 
 ## Phase 4.4 billing
 Owner workspace adds Quotations, Invoices, Payments and live billing summary. Create a client first, then create a quotation or invoice and optionally link a project. Save draft, review, issue, and mark a quotation accepted to create a draft invoice. Use Print / Save as PDF in the document view, then share the saved PDF manually via WhatsApp or email. Record only payments actually received; no payment gateway or automatic sending. Browser totals are estimates; saved server values are authoritative. This is not a GST tax invoice generator. Merge and deploy backend first; browser print testing is required. No additional environment variables.
+
+## Phase 4.5 analytics
+The private Analytics sidebar module shows 3-, 6- or 12-month invoice and payment charts, data tables, aggregate CSV export, all-time closed-lead win rate and an action centre for overdue invoices, lead follow-ups and project deadlines. Amounts come from the backend; no fake data or profit estimates. Alerts are on-screen only, not automatic notifications. Requires corresponding backend release first; no new environment variables.
