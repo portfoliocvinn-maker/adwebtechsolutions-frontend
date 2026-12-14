@@ -11,6 +11,8 @@ const entries={
  '/website-development-guntur':['Website Development in Guntur & Andhra Pradesh | ADWebTechSolutions','Responsive websites and digital solutions for businesses in Guntur, Vijayawada and Andhra Pradesh. Discuss your business needs and request a quote.'],
  '/restaurant-website-development':['Restaurant Website & Direct Food Ordering | ADWebTechSolutions','Branded websites for restaurants, hotels, messes and cloud kitchens with digital menus, cart and delivery or takeaway enquiry options.'],
  '/ecommerce-website-development':['E-commerce & Product Catalogue Websites | ADWebTechSolutions','Product catalogue and e-commerce website development for shops, manufacturers and wholesalers. Showcase products and receive retail and bulk enquiries.'],
+ '/maintenance':['Website Maintenance & Support | ADWebTechSolutions','Explore ongoing website care, content updates and renewal support packages for local businesses.'],
+ '/service-policy':['Project & Support Process | ADWebTechSolutions','Understand project scope, review, handover and support arrangements before accepting a quotation.'],
  '/privacy':['Privacy Notice | ADWebTechSolutions','How ADWebTechSolutions handles website enquiries and optional AI assistant processing.'],
  '/admin':['Owner Dashboard | ADWebTechSolutions','Private owner login.'],
  '/customer':['Customer Portal | ADWebTechSolutions','Private customer login.']

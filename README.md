@@ -38,3 +38,17 @@ Default canonical origin: https://adwebtechsolutions-frontend.vercel.app. If a c
 
 ## Phase 7.4: Browser hardening and performance
 Vercel headers restrict scripts to the same origin, disallow framing and plugins, set HTTPS transport and referrer policy, and disable unnecessary browser permissions. Existing inline styles and HTTPS/data/blob images remain permitted. CSP connect-src allows the current production Railway backend and same origin; update vercel.json if the backend origin changes. Admin/customer login pages use no-store and noindex. Private dashboards are lazy-loaded, and assistant availability is requested only after opening the chat. Production browser smoke tests are required after merge; no measured performance gain or complete security certification is claimed. No required variables.
+
+## Phase 8: Commercial launch preparation
+New /maintenance and /service-policy pages describe optional care plans and the project process. Proposed starting prices are INR 499/month and INR 999/month, with custom application care and annual quotes by agreement. Owner should approve scope and rates before merge. The service process is not a substitute for reviewed legal terms or an accepted project agreement. No auto-billing is implemented. 
+
+### Release validation
+- Frontend CI builds static pages and runs Chromium browser scenarios against mocked API responses. No customer or production data is written. The browser tests cover marketing routes, legacy admin navigation, customer activation UI, enquiry submission, public assistant and mobile scrolling.
+- After deployment, GitHub Actions > Production read-only smoke checks > Run workflow (main) checks actual production URLs, headers, SEO files, health, CORS, and anonymous access restrictions. It does not sign in, send enquiries or use paid AI.
+- Before accepting real customer orders: manually test owner login, enquiry-to-client workflow, project updates, quotations, invoices, recorded payments, PDF exports, two separate test customer accounts (cross-client isolation), and AI configuration if enabled. Back up PostgreSQL and verify restore procedures. Use test records with permission and avoid issuing real invoices during testing.
+- Review permissions for all branded demos and confirm ownership of product images and published content.
+- Obtain owner approval of commercial terms, privacy and refund arrangements and any applicable legal/tax obligations. Confirm hosting and renewal costs, support limits and real delivery/payment integration scope in writing.
+- Connect a custom domain only after choosing and owning it. Update VITE_SITE_ORIGIN, backend FRONTEND_ORIGIN, and relevant security configuration as needed; verify links and Google Search Console ownership and submit the sitemap.
+- Confirm production capacity and billing before commercial launch. Monitor uptime and error rates. Paid public AI remains disabled unless separate spending and abuse protections have been configured.
+
+No new backend release or required environment variables for this PR. Browser tests are a regression baseline, not an independent security assessment or complete production certification.
