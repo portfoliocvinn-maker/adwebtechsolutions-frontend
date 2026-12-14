@@ -25,3 +25,12 @@ assert.ok(home.includes('href="/restaurant-website-development"'));
 assert.ok(home.includes('href="/ecommerce-website-development"'));
 assert.ok(robots.includes('/sitemap.xml'));
 console.log('Static SEO build checks passed.');
+
+const {readdir}=await import('node:fs/promises');
+const assets=await readdir('dist/assets');
+for(const prefix of ['Admin-','CustomerPortal-']){
+ const chunk=assets.find(x=>x.startsWith(prefix)&&x.endsWith('.js'));
+ assert.ok(chunk,'Expected separate private workspace chunk: '+prefix);
+ assert.ok(!home.includes('/assets/'+chunk),'Private workspace should not be directly loaded by home HTML');
+}
+console.log('Private workspace chunk checks passed.');
