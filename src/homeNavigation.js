@@ -1,6 +1,6 @@
 // Keep hash-based page routing intact while allowing shareable home section links.
 export const homeNav=[['Home','home'],['Services','services'],['Our work','work'],['Pricing','pricing'],['About','about']];
-const sections=new Set([...homeNav.map(x=>x[1]),'contact']);
+const sections=new Set([...homeNav.map(x=>x[1]),'contact','industry-packages','live-demos']);
 export function homeHref(id){return '#/?section='+encodeURIComponent(id);}
 export function homeSection(hash){
  const [path,query='']=hash.replace(/^#/,'').split('?');
