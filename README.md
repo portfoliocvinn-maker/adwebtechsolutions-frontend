@@ -25,3 +25,6 @@ The public footer links to #/customer. In the admin Customer portal section, cho
 
 ## Phase 6.1: AI Studio
 The owner sidebar includes seven drafting tools for requirements, quotations, website copy, SEO, outreach, project plans and support replies. Choose English, Telugu or bilingual, supply verified non-sensitive business facts, confirm external AI processing, and review/edit/copy the result. Backend configuration is required for live generation. AI output never automatically publishes or issues a quotation. No new frontend environment variables.
+
+## Phase 6.2: Public website assistant
+The floating assistant is available on public pages, not admin/customer workspaces. Visitors can ask about services, packages, portfolio and quotations, with published-information results and source links. Optional AI generation requires backend enablement and visitor consent. The UI holds recent messages in memory and does not automatically submit enquiries. The privacy notice explains external processing. No new frontend variables. Deploy the corresponding backend first.
