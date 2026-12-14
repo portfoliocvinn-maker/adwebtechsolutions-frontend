@@ -1,0 +1,28 @@
+import React,{useEffect,useRef,useState} from 'react';
+const tasks=[
+ ['REQUIREMENTS','Website requirements','Discovery questions, scope and acceptance criteria'],
+ ['QUOTATION','Quotation draft','Deliverables, milestones and suggested line items'],
+ ['WEBSITE_COPY','Website content','Homepage, services, about and calls to action'],
+ ['SEO','SEO assistant','Page titles, descriptions and local search ideas'],
+ ['OUTREACH','Sales outreach','Personalized business proposals and WhatsApp messages'],
+ ['PROJECT_PLAN','Project planning','Milestones, testing and delivery checklist'],
+ ['SUPPORT_REPLY','Support reply','Customer response drafts for your review']
+];
+export default function AiStudio({api,token,onExpired}){
+ const [configured,setConfigured]=useState(null),[task,setTask]=useState('OUTREACH'),[business,setBusiness]=useState(''),[brief,setBrief]=useState(''),[language,setLanguage]=useState('Bilingual'),[draft,setDraft]=useState(''),[busy,setBusy]=useState(false),[error,setError]=useState(''),[notice,setNotice]=useState('');
+ const active=useRef(null);
+ useEffect(()=>{const a=new AbortController();setConfigured(null);fetch(api+'/api/admin/ai/status',{cache:'no-store',headers:{Authorization:'Bearer '+token},signal:a.signal}).then(async r=>{if(r.status===401||r.status===403){if(!a.signal.aborted)onExpired('Session expired. Please sign in again.');return;}if(!r.ok)throw Error('Unable to check AI availability.');const x=await r.json();if(!a.signal.aborted)setConfigured(x.configured);}).catch(e=>{if(!a.signal.aborted)setError(e.message);});return()=>{a.abort();active.current?.abort();};},[api,token]);
+ async function generate(e){
+  e.preventDefault();if(busy||!configured)return;
+  if(!window.confirm('Send the business name and brief to the configured AI provider to generate a draft? Do not include personal data or secrets.'))return;
+  const a=new AbortController();active.current=a;setBusy(true);setDraft('');setError('');setNotice('');
+  try{
+   const r=await fetch(api+'/api/admin/ai/draft',{method:'POST',headers:{Authorization:'Bearer '+token,'Content-Type':'application/json'},body:JSON.stringify({task,business,brief,language}),signal:a.signal,cache:'no-store'});
+   if(r.status===401||r.status===403){if(!a.signal.aborted)onExpired('Session expired. Please sign in again.');return;}
+   if(!r.ok)throw Error(r.status===429?'AI request or provider quota limit reached. Try again later.':r.status===503?'AI is not configured or temporarily unavailable.':r.status===400?'Check required fields and input lengths.':'The AI provider could not complete this draft. Check configuration and try again.');
+   const x=await r.json();if(!a.signal.aborted)setDraft(x.draft);
+  }catch(e){if(!a.signal.aborted)setError(e.message);}finally{if(active.current===a){active.current=null;if(!a.signal.aborted)setBusy(false);}}
+ }
+ function cancel(){active.current?.abort();active.current=null;setBusy(false);setNotice('Stopped waiting for the result. The provider may still process and charge for this request.');}
+ return <><section className="crm-panel"><h3>AI Studio</h3><p className="fine">Create draft content for your agency. Nothing is automatically sent, published or added to billing.</p>{configured===null?<p role="status">Checking AI configuration…</p>:!configured?<p className="crm-notice" role="status">AI is not enabled. Configure OPENAI_API_KEY and OPENAI_MODEL on the backend service, then refresh this page.</p>:<p className="fine">AI provider configured. Usage may incur API charges.</p>}<div className="ai-task-grid">{tasks.map(([id,title,desc])=><button type="button" key={id} aria-pressed={task===id} disabled={busy} onClick={()=>setTask(id)}><strong>{title}</strong><small>{desc}</small></button>)}</div></section><section className="crm-panel billing-editor"><form className="form" onSubmit={generate}><label>Business name<input required maxLength={120} value={business} disabled={busy} onChange={e=>setBusiness(e.target.value)} placeholder="e.g. A local restaurant"/></label><label>Output language<select value={language} disabled={busy} onChange={e=>setLanguage(e.target.value)}>{['English','Telugu','Bilingual'].map(x=><option key={x}>{x}</option>)}</select></label><label>Business requirements / verified facts<textarea rows={8} required maxLength={5000} value={brief} disabled={busy} onChange={e=>setBrief(e.target.value)} placeholder="Services, target audience, offer, confirmed pricing and demo link. Include only information permitted to share with the AI provider."/></label><small className="fine">{brief.length}/5000 characters · Never include passwords, API keys, personal customer information or confidential records.</small><div className="actions"><button className="btn primary" disabled={!configured||busy||!business.trim()||!brief.trim()}>{busy?'Generating draft…':'Generate draft ↗'}</button>{busy&&<button type="button" className="btn secondary" onClick={cancel}>Stop waiting</button>}</div></form>{error&&<p className="crm-error" role="alert">{error}</p>}{notice&&<p className="crm-notice" role="status">{notice}</p>}</section>{draft&&<section className="crm-panel"><div className="crm-heading"><h3>Review and edit your draft</h3><button className="btn secondary" onClick={async()=>{try{await navigator.clipboard.writeText(draft);setNotice('Draft copied.');}catch{setNotice('Select and copy the draft manually.');}}}>Copy draft</button></div><p className="fine">AI-generated text may contain mistakes. Verify all claims, prices and commitments before using it.</p><textarea className="ai-output" aria-label="Editable AI draft" rows={18} value={draft} onChange={e=>setDraft(e.target.value)}/></section>}</>;
+}
