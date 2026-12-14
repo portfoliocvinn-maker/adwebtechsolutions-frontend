@@ -3,7 +3,8 @@ const prompts=['What are your website prices?','Can you build a restaurant order
 export default function WebsiteAssistant({api}){
  const [open,setOpen]=useState(false),[question,setQuestion]=useState(''),[messages,setMessages]=useState([]),[busy,setBusy]=useState(false),[aiAvailable,setAiAvailable]=useState(false),[allowAi,setAllowAi]=useState(false),[error,setError]=useState('');
  const pending=useRef(null),bottom=useRef(null),launcher=useRef(null),field=useRef(null);
- useEffect(()=>{const a=new AbortController();fetch(api+'/api/assistant/status',{signal:a.signal,cache:'no-store'}).then(r=>r.ok?r.json():null).then(x=>{if(x&&!a.signal.aborted)setAiAvailable(x.aiAvailable===true);}).catch(()=>{});return()=>{a.abort();pending.current?.abort();};},[api]);
+ useEffect(()=>{if(!open)return;const a=new AbortController();setAiAvailable(false);fetch(api+'/api/assistant/status',{signal:a.signal,cache:'no-store'}).then(r=>r.ok?r.json():null).then(x=>{if(x&&!a.signal.aborted)setAiAvailable(x.aiAvailable===true);}).catch(()=>{});return()=>a.abort();},[api,open]);
+ useEffect(()=>()=>pending.current?.abort(),[api]);
  useEffect(()=>{if(open)field.current?.focus();},[open]);
  useEffect(()=>{if(open)bottom.current?.scrollIntoView({block:'nearest'});},[messages,busy,open]);
  function close(){setOpen(false);launcher.current?.focus();}
