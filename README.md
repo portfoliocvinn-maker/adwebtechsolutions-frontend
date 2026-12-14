@@ -28,3 +28,6 @@ The owner sidebar includes seven drafting tools for requirements, quotations, we
 
 ## Phase 6.2: Public website assistant
 The floating assistant is available on public pages, not admin/customer workspaces. Visitors can ask about services, packages, portfolio and quotations, with published-information results and source links. Optional AI generation requires backend enablement and visitor consent. The UI holds recent messages in memory and does not automatically submit enquiries. The privacy notice explains external processing. No new frontend variables. Deploy the corresponding backend first.
+
+## Phase 7.1–7.2: Industry packages and live concepts
+Homepage and portfolio display dedicated industry packages and live concept links; prices are editable via Website content. Existing CMS snapshots receive defaults for missing arrays only. Publish empty arrays to hide a section. The initial branded demo links are proposal concepts, not completed client engagements; confirm permission before public promotion. Final order-management integrations, hosting, maintenance, payment and delivery scope are agreed separately. Upload optional screenshots in the CMS. No new environment variables. Deploy backend before frontend.
