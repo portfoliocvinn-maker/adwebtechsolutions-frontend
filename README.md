@@ -22,3 +22,6 @@ The private Analytics sidebar module shows 3-, 6- or 12-month invoice and paymen
 
 ## Phase 5: Customer portal
 The public footer links to #/customer. In the admin Customer portal section, choose an existing client, verify their email and generate an activation code. Share the code privately; the customer chooses a password and signs in. Customers can read their own project progress, published updates and HTTPS preview links, issued quotations/invoices with browser PDF printing, and recorded payments. No self-registration, direct online payment or customer quote acceptance yet. The owner retains control of billing. Login sessions are kept in memory. Requires corresponding backend release first. No new variables.
+
+## Phase 6.1: AI Studio
+The owner sidebar includes seven drafting tools for requirements, quotations, website copy, SEO, outreach, project plans and support replies. Choose English, Telugu or bilingual, supply verified non-sensitive business facts, confirm external AI processing, and review/edit/copy the result. Backend configuration is required for live generation. AI output never automatically publishes or issues a quotation. No new frontend environment variables.
