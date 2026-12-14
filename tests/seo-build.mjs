@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 const sitemap=await readFile('dist/sitemap.xml','utf8');
 const robots=await readFile('dist/robots.txt','utf8');
-const paths=['/','/services','/portfolio','/pricing','/about','/contact','/website-development-guntur','/restaurant-website-development','/ecommerce-website-development'];
+const paths=['/','/services','/portfolio','/pricing','/about','/contact','/website-development-guntur','/restaurant-website-development','/ecommerce-website-development','/maintenance','/service-policy'];
 for(const p of paths){
  const html=await readFile(p==='/'?'dist/index.html':'dist'+p+'.html','utf8');
  assert.match(html,/<h1[ >]/,p+' has a visible heading');
