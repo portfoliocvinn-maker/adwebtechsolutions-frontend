@@ -1,11 +1,11 @@
 import React,{useState} from 'react';
 import {useSiteContent} from './siteContent.js';
 import {safeDemoUrl} from './industryCatalogue.js';
-const quote=name=>'#/contact?interest='+encodeURIComponent(name);
-export function IndustryPackages(){
+const quote=name=>'/contact?interest='+encodeURIComponent(name);
+export function IndustryPackages({heading:Heading='h2'}={}){
  const {industryPackages}=useSiteContent();
  if(!industryPackages.length)return null;
- return <section className="section shell" id="industry-packages" tabIndex={-1}><p className="kicker">INDUSTRY SOLUTIONS / BUILT FOR YOUR BUSINESS</p><h2>Sell, serve and grow online.</h2><p className="intro">Choose a website around the way your business actually works. Direct ordering and product enquiries can help you build customer relationships on your own website.</p><div className="cards industry-grid">{industryPackages.map((p,i)=><article className="card industry-card" key={p.slug}><small>INDUSTRY / {String(i+1).padStart(2,'0')}</small><h3>{p.name}</h3><p>{p.desc}</p><div className="price"><span>From</span> ₹{p.price}</div><ul>{p.items.map((item,j)=><li key={j}>{item}</li>)}</ul><a className="btn primary" href={quote(p.name)}>Discuss this package ↗</a></article>)}</div><p className="fine">Indicative starting prices. No ADWebTechSolutions per-order commission for the direct-order package. Domain, hosting, ongoing management, payment processing, delivery and advanced integrations are scoped separately. No guarantee of sales or savings.</p></section>;
+ return <section className="section shell" id="industry-packages" tabIndex={-1}><p className="kicker">INDUSTRY SOLUTIONS / BUILT FOR YOUR BUSINESS</p><Heading>Sell, serve and grow online.</Heading><p className="intro">Choose a website around the way your business actually works. Direct ordering and product enquiries can help you build customer relationships on your own website.</p><div className="cards industry-grid">{industryPackages.map((p,i)=><article className="card industry-card" key={p.slug}><small>INDUSTRY / {String(i+1).padStart(2,'0')}</small><h3>{p.name}</h3><p>{p.desc}</p><div className="price"><span>From</span> ₹{p.price}</div><ul>{p.items.map((item,j)=><li key={j}>{item}</li>)}</ul><a className="btn primary" href={quote(p.name)}>Discuss this package ↗</a></article>)}</div><p className="fine">Indicative starting prices. No ADWebTechSolutions per-order commission for the direct-order package. Domain, hosting, ongoing management, payment processing, delivery and advanced integrations are scoped separately. No guarantee of sales or savings.</p></section>;
 }
 function DemoVisual({demo}){
  const [failed,setFailed]=useState(false);
