@@ -75,3 +75,18 @@ body{background-color:#0c1423;background-image:radial-gradient(ellipse at 80% 5%
 .section h1{font-size:clamp(2.1rem,5vw,4rem);line-height:1.12;letter-spacing:-.04em;margin:12px 0 18px}.seo-landing .actions{flex-wrap:wrap;margin-top:24px}.seo-landing h2{margin-top:48px}.seo-industry-links{flex-wrap:wrap;gap:18px}.seo-industry-links a{white-space:normal}
 
 .policy-heading{font-size:1.25rem!important;margin:0 0 12px!important;line-height:1.4}.industry-card .price small{font-size:.85rem;font-weight:500}.footer .foot>div:last-child{flex-wrap:wrap}
+
+/* Phase 9 — structured lead form and private CRM details */
+.lead-form select{font:inherit;min-width:0;width:100%;padding:12px;background:#0d1520;border:1px solid #4b5b6d;border-radius:7px;color:#fff}
+.lead-form select:focus-visible{outline:3px solid #a2edba;outline-offset:4px}
+.lead-fieldset{border:0;padding:0;margin:0;min-width:0;display:grid;gap:14px}
+.lead-fieldset legend{font-size:16px;font-weight:750;color:#a2edba;margin-bottom:12px}
+.lead-fieldset+.lead-fieldset{padding-top:18px;border-top:1px solid #34485e}
+.lead-fieldset .formrow{grid-template-columns:repeat(2,minmax(0,1fr))}
+.lead-details{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:18px 0}
+.lead-details>div{background:#122034;border-radius:8px;padding:12px;min-width:0}
+.lead-details dt{color:#adbed0;font-size:12px}
+.lead-details dd{margin:4px 0 0;overflow-wrap:anywhere}
+.lead-count{display:inline-flex;float:right;min-width:22px;justify-content:center;background:#a2edba;color:#10221b;border-radius:20px;padding:1px 6px;font-size:11px;font-weight:800}
+.lead-sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+@media(max-width:650px){.lead-fieldset .formrow,.lead-details{grid-template-columns:1fr}}
