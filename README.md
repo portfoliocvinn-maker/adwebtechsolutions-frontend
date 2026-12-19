@@ -52,3 +52,6 @@ New /maintenance and /service-policy pages describe optional care plans and the 
 - Confirm production capacity and billing before commercial launch. Monitor uptime and error rates. Paid public AI remains disabled unless separate spending and abuse protections have been configured.
 
 No new backend release or required environment variables for this PR. Browser tests are a regression baseline, not an independent security assessment or complete production certification.
+
+## Phase 9.1: Lead-to-client handoff
+Open an enquiry in the owner dashboard and click Review client link. Review matching clients by exact email and explicitly select a link, or explicitly create a new linked client when there are no matches. Lead stage, private notes and follow-up date are unchanged; no project, invitation, payment or external message is created. A linked client is shown in the enquiry and can be managed in the existing client directory. Deploy the corresponding backend first. Tests use mocked APIs; authenticated preview/production checks remain necessary.
