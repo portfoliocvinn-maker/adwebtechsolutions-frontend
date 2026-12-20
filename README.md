@@ -11,6 +11,10 @@ Place the supplied cropped WebP screenshots in `public/projects/` as `ownmymedic
 
 Phase 4.1: dedicated owner workspace at `/#/admin`, real overview statistics, server-side search, status filtering, private notes and follow-up dates. Requires the corresponding backend PR. Merge backend first. No new environment variables.
 
+
+## Project showcase categories
+The initial catalogue contains three Business Websites (owntag.in, ownmymedicine.in, portfoliocv.in) and three Personal Branding & Portfolios websites (vajrabilash.in, revathiyeduri.in, teamjayadeepika.com). Both homepage and portfolio use the same grouped cards. The owner can change categories in Website content → Portfolio projects. Legacy entries are categorized by known domain; unknown entries appear under Other Websites until classified. Published CMS snapshots continue to take precedence over the initial catalogue, including intentional removals; add the new websites in the CMS if using a previously published snapshot. Personal projects use simple link previews until real screenshots are supplied. Deploy the compatible backend content validation change before the frontend. No database schema or environment changes.
+
 ## Phase 4.3: Website content management
 Sign in to the owner workspace and open Website content. Edit portfolio projects, demo pages, services, pricing and genuine testimonials. Draft edits live in the current browser view until Publish changes is confirmed; navigating away discards unsaved drafts. Existing hardcoded content is the initial template. Upload PNG/JPEG/WebP screenshots (browser compresses to WebP), or enter an HTTPS image URL. The published site fetches the CMS snapshot on page navigation or reload, with a visible stale-content notice on failure. Requires the corresponding backend release. No additional environment variables.
 

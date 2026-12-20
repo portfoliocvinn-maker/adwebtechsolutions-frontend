@@ -1,6 +1,7 @@
 import React,{useState} from 'react';
 
 import {useSiteContent} from './siteContent.js';
+import {groupedProjects} from './projectCatalogue.js';
 
 // Reconstructed preview remains available if the supplied screenshot has not been uploaded yet.
 function HomepageIllustration({project}){
@@ -23,4 +24,13 @@ function ProjectPreview({project}){
   <span className="preview-visit" aria-hidden="true">Visit website ↗</span>
  </a>;
 }
-export function ProjectCards(){const {projects}=useSiteContent();return <div className="cards real-projects">{projects.map(p=><article className="card project-card" key={p.domain}><ProjectPreview key={p.image} project={p}/><div className="project-info"><small>LIVE WEBSITE</small><h3>{p.name}</h3><p>{p.domain}</p><a className="arrow" href={'https://'+p.domain} target="_blank" rel="noopener noreferrer">Visit website ↗</a></div></article>)}</div>}
+export function ProjectCards(){
+ const {projects}=useSiteContent();
+ return <div className="project-categories">{groupedProjects(projects).map(category=><section key={category.id} className="project-category" aria-labelledby={'project-category-'+category.id}>
+  <h3 className="project-category-title" id={'project-category-'+category.id}>{category.label}</h3>
+  <div className="cards real-projects">{category.projects.map(p=><article className="card project-card" key={p.domain}>
+    <ProjectPreview key={p.image} project={p}/>
+    <div className="project-info"><h4>{p.name}</h4><p>{p.domain}</p><a className="arrow" href={'https://'+p.domain} target="_blank" rel="noopener noreferrer">Visit website ↗</a></div>
+  </article>)}</div>
+ </section>)}</div>;
+}
