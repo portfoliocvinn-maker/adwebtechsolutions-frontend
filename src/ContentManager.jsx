@@ -1,11 +1,11 @@
 import React,{useEffect,useState,useRef} from 'react';
-import {defaultContent} from './siteContent.js';
-import {withIndustryDefaults} from './industryCatalogue.js';
+import {defaultContent,withContentDefaults} from './siteContent.js';
+import {projectCategories} from './projectCatalogue.js';
 
 const specs={
  industryPackages:{label:'Industry packages',title:'name',fields:[['name','Package name'],['slug','Unique slug'],['price','Starting price (INR)'],['desc','Description','textarea'],['items','Included features (one per line)','lines']],blank:{name:'',slug:'',price:'',desc:'',items:[]}},
  liveDemos:{label:'Live demos',title:'name',fields:[['name','Demo name'],['slug','Unique slug'],['category','Category'],['text','Description','textarea'],['url','HTTPS demo link'],['alt','Screenshot description'],['image','Demo screenshot','image']],blank:{name:'',slug:'',category:'',text:'',url:'',alt:'',image:''}},
- projects:{label:'Portfolio projects',title:'name',fields:[['name','Project name'],['slug','Unique slug'],['domain','Website domain'],['alt','Screenshot description'],['theme','Preview theme','theme'],['image','Homepage screenshot','image']],blank:{name:'',slug:'',domain:'',alt:'',theme:'generic',image:''}},
+ projects:{label:'Portfolio projects',title:'name',fields:[['name','Project name'],['slug','Unique slug'],['domain','Website domain'],['category','Project category','projectCategory'],['alt','Screenshot description'],['theme','Preview theme','theme'],['image','Homepage screenshot','image']],blank:{name:'',slug:'',domain:'',category:'other',alt:'',theme:'generic',image:''}},
  demos:{label:'Website demos',title:'name',fields:[['name','Demo name'],['slug','Unique slug'],['category','Category'],['label','Short label'],['headline','Hero headline'],['text','Description','textarea'],['color','Background color','color'],['ink','Text color','color'],['offerings','Services (one per line)','lines']],blank:{name:'',slug:'',category:'',label:'',headline:'',text:'',color:'#dbeafe',ink:'#172554',offerings:[]}},
  services:{label:'Services',title:'title',fields:[['title','Service name'],['slug','Unique slug'],['tag','Short label'],['desc','Description','textarea'],['features','Features (one per line)','lines']],blank:{title:'',slug:'',tag:'',desc:'',features:[]}},
  plans:{label:'Pricing packages',title:'name',fields:[['name','Package name'],['price','Starting price (INR)'],['desc','Description','textarea'],['items','Included features (one per line)','lines']],blank:{name:'',price:'',desc:'',items:[]}},
@@ -36,6 +36,7 @@ function EditorField({field,value,onChange,disabled,onError,onImageBusy}){
  const [key,label,type]=field;const [lines,setLines]=useState(Array.isArray(value)?value.join('\n'):'');
  if(type==='lines')return <label>{label}<textarea rows={5} disabled={disabled} value={lines} onChange={e=>{setLines(e.target.value);onChange(e.target.value.split('\n').map(x=>x.trim()).filter(Boolean));}}/></label>;
  if(type==='textarea')return <label>{label}<textarea rows={4} disabled={disabled} value={value} onChange={e=>onChange(e.target.value)}/></label>;
+ if(type==='projectCategory')return <label>{label}<select disabled={disabled} value={value} onChange={e=>onChange(e.target.value)}>{projectCategories.map(c=><option value={c.id} key={c.id}>{c.label}</option>)}</select></label>;
  if(type==='theme')return <label>{label}<select disabled={disabled} value={value} onChange={e=>onChange(e.target.value)}>{['generic','medicine','tag','cv'].map(x=><option key={x}>{x}</option>)}</select></label>;
  if(type==='image')return <div className="cms-image-field"><label>{label}<input type="file" accept="image/png,image/jpeg,image/webp" disabled={disabled} onChange={async e=>{const file=e.target.files?.[0];e.target.value='';if(!file)return;onImageBusy(true);try{onChange(await screenshot(file));}catch(err){onError(err.message);}finally{onImageBusy(false);}}}/></label>{value&&<img className="cms-preview" src={value} alt="Current project screenshot"/>}<label>Or use an HTTPS image URL<input disabled={disabled} value={value?.startsWith('data:')?'':value} placeholder="https://..." onChange={e=>onChange(e.target.value)}/></label><button type="button" className="btn secondary crm-small" disabled={disabled} onClick={()=>onChange('')}>Remove screenshot</button></div>;
  return <label>{label}<input type={type==='color'?'color':'text'} disabled={disabled} value={value} onChange={e=>onChange(e.target.value)} placeholder={key==='slug'?'example-business':key==='domain'?'example.com':undefined}/></label>;
@@ -45,7 +46,7 @@ export default function ContentManager({api,token,onExpired}){
  const active=useRef(true);
  useEffect(()=>{active.current=true;load();return()=>{active.current=false;};},[api,token]);
  function fail(e){if(e.expired)onExpired(e.message);else setError(e.message);}
- async function load(){setBusy(true);setError('');try{const s=await request(api,token);if(active.current){setDraft(clone(s.content?withIndustryDefaults(s.content):defaultContent));setVersion(s.version);setDirty(false);setIndex(null);setNotice('');setGeneration(x=>x+1);}}catch(e){if(active.current)fail(e);}finally{if(active.current)setBusy(false);}}
+ async function load(){setBusy(true);setError('');try{const s=await request(api,token);if(active.current){setDraft(clone(s.content?withContentDefaults(s.content):defaultContent));setVersion(s.version);setDirty(false);setIndex(null);setNotice('');setGeneration(x=>x+1);}}catch(e){if(active.current)fail(e);}finally{if(active.current)setBusy(false);}}
  function update(key,value){setDraft(d=>({...d,[tab]:d[tab].map((x,i)=>i===index?{...x,[key]:value}:x)}));setDirty(true);setNotice('');}
  function add(){setIndex(draft[tab].length);setDraft(d=>({...d,[tab]:[...d[tab],clone(specs[tab].blank)]}));setGeneration(x=>x+1);setDirty(true);}
  function remove(i){if(!window.confirm('Remove this item from the draft? It will disappear from the public website only after publishing.'))return;setDraft(d=>({...d,[tab]:d[tab].filter((_,n)=>n!==i)}));setIndex(null);setDirty(true);}
@@ -53,7 +54,7 @@ export default function ContentManager({api,token,onExpired}){
  async function publish(){
   if(!window.confirm('Publish all draft sections to the public website now?'))return;
   setBusy(true);setError('');setNotice('');
-  try{const payload=JSON.stringify({version,content:draft});if(payload.length>2000000)throw Error('Total content is too large. Reduce screenshot sizes.');const s=await request(api,token,{method:'POST',body:payload});if(active.current){setVersion(s.version);setDraft(clone(s.content));setDirty(false);setNotice('Published successfully. Refresh the public website to see your changes.');}}
+  try{const payload=JSON.stringify({version,content:draft});if(payload.length>2000000)throw Error('Total content is too large. Reduce screenshot sizes.');const s=await request(api,token,{method:'POST',body:payload});if(active.current){setVersion(s.version);setDraft(clone(withContentDefaults(s.content)));setDirty(false);setNotice('Published successfully. Refresh the public website to see your changes.');}}
   catch(e){if(active.current)fail(e);}finally{if(active.current)setBusy(false);}
  }
  const locked=busy||imageBusy;const spec=specs[tab];

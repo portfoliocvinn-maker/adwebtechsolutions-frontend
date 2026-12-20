@@ -57,3 +57,20 @@ test('mobile menu scrolls to the selected home section',async({page})=>{
  await expect(page.locator('#services')).toBeFocused();
  await expect(toggle).toHaveAttribute('aria-expanded','false');
 });
+test('homepage and portfolio group the six advertised websites',async({page})=>{
+ for(const path of ['/','/portfolio']){
+  await page.goto(path);
+  const business=page.getByRole('region',{name:'Business Websites',exact:true});
+  const personal=page.getByRole('region',{name:'Personal Branding & Portfolios',exact:true});
+  await expect(business.locator('article')).toHaveCount(3);
+  await expect(personal.locator('article')).toHaveCount(3);
+  for(const [section,domains] of [[business,['owntag.in','ownmymedicine.in','portfoliocv.in']],[personal,['vajrabilash.in','revathiyeduri.in','teamjayadeepika.com']]]){
+   const actual=await section.locator('.project-info a').evaluateAll(nodes=>nodes.map(node=>node.getAttribute('href')));
+   expect(actual).toEqual(domains.map(domain=>'https://'+domain));
+  }
+ }
+ await page.setViewportSize({width:390,height:844});
+ await page.goto('/');
+ await expect(page.getByRole('region',{name:'Personal Branding & Portfolios',exact:true})).toBeVisible();
+ expect(await page.locator('body').evaluate(el=>el.scrollWidth<=el.clientWidth)).toBeTruthy();
+});

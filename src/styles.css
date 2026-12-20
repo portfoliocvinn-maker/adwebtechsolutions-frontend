@@ -90,3 +90,12 @@ body{background-color:#0c1423;background-image:radial-gradient(ellipse at 80% 5%
 .lead-count{display:inline-flex;float:right;min-width:22px;justify-content:center;background:#a2edba;color:#10221b;border-radius:20px;padding:1px 6px;font-size:11px;font-weight:800}
 .lead-sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 @media(max-width:650px){.lead-fieldset .formrow,.lead-details{grid-template-columns:1fr}}
+
+/* Real projects: group cards by the owner-configured category. */
+.project-categories{display:grid;gap:36px;margin-top:24px}
+.project-category{min-width:0}
+.project-category-title{font-size:clamp(21px,2.6vw,28px);margin:0 0 16px;color:#a2edba;letter-spacing:-.025em;line-height:1.25}
+.project-category .real-projects{margin-top:0}
+.project-info h4{font-size:1.2rem;line-height:1.35;margin:4px 0;overflow-wrap:anywhere}
+.project-info p{overflow-wrap:anywhere}
+@media(max-width:600px){.project-categories{gap:28px}.project-category-title{margin-bottom:12px}}
