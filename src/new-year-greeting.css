@@ -1,0 +1,163 @@
+/* New Year 2027: compact, isolated celebration below the homepage nav. */
+.adw-new-year-wish {
+  position: relative;
+  isolation: isolate;
+  box-sizing: border-box;
+  overflow: hidden;
+  width: 100%;
+  min-height: clamp(180px, 14vw, 210px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 22px;
+  text-align: center;
+  background: radial-gradient(ellipse at 50% 105%, #244b42 0%, transparent 61%),
+    linear-gradient(120deg, #111e2c, #080e1b 48%, #132a26);
+  border-top: 1px solid #cba871;
+  border-bottom: 1px solid #cba871;
+  color: #fff4e4;
+}
+.adw-ny-atmosphere {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 12% 36%, #b2864130, transparent 28%),
+    radial-gradient(ellipse at 87% 30%, #3a936d37, transparent 25%);
+  z-index: -1;
+  pointer-events: none;
+}
+.adw-ny-content {
+  position: relative;
+  z-index: 3;
+  max-width: 760px;
+  text-shadow: 0 2px 18px #071127, 0 1px 6px #071127;
+}
+.adw-ny-content .adw-ny-brand {
+  font-size: clamp(10px, .9vw, 12px);
+  letter-spacing: .28em;
+  font-weight: 700;
+  color: #e9dba8;
+  text-transform: uppercase;
+  margin: 0 0 9px;
+}
+.adw-ny-content h2 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: 400;
+  font-size: clamp(32px, 3.5vw, 54px);
+  line-height: 1.12;
+  letter-spacing: -1.5px;
+  margin: 0 0 10px;
+  color: #f8e6b2;
+}
+.adw-ny-content h2 span {
+  display: inline-block;
+  font-weight: 700;
+  color: #ffe09a;
+  text-shadow: 0 0 24px #f8c76f66, 0 2px 6px #34244b;
+  animation: adw-ny-glow 3s ease-in-out infinite;
+}
+.adw-ny-content .adw-ny-copy {
+  font-size: clamp(12px, 1.05vw, 16px);
+  line-height: 1.5;
+  margin: 0 auto 11px;
+  color: #f4efff;
+  max-width: 640px;
+}
+.adw-ny-content .adw-ny-signature {
+  margin: 0;
+  font-size: clamp(11px, .95vw, 14px);
+  font-weight: 700;
+  color: #e5c886;
+  letter-spacing: .015em;
+  line-height: 1.4;
+}
+.adw-ny-fireworks, .adw-ny-confetti {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  user-select: none;
+  z-index: 1;
+}
+.adw-ny-burst {
+  position: absolute;
+  width: 0;
+  height: 0;
+  opacity: .85;
+}
+.adw-ny-burst i {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: var(--adw-ny-color);
+  box-shadow: 0 0 6px var(--adw-ny-color), 0 0 12px var(--adw-ny-color);
+  animation: adw-ny-explode 4.6s cubic-bezier(.06, .65, .35, 1) var(--adw-ny-delay) infinite;
+  transform: rotate(var(--adw-ny-angle)) translateX(0);
+  opacity: 0;
+}
+.adw-ny-burst i::after {
+  content: "";
+  position: absolute;
+  right: 3px;
+  top: 1px;
+  width: 15px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--adw-ny-color));
+  opacity: .65;
+}
+.adw-ny-flake {
+  position: absolute;
+  left: var(--adw-ny-x);
+  top: -20px;
+  width: var(--adw-ny-width);
+  height: var(--adw-ny-height);
+  border-radius: 1px;
+  background: var(--adw-ny-color);
+  opacity: .75;
+  animation: adw-ny-fall var(--adw-ny-time) linear var(--adw-ny-delay) infinite;
+}
+.adw-ny-star {
+  position: absolute;
+  color: #ffe5a4;
+  font-size: var(--adw-ny-size);
+  left: var(--adw-ny-x);
+  top: var(--adw-ny-y);
+  text-shadow: 0 0 13px #ffe5a4;
+  animation: adw-ny-star 2.8s var(--adw-ny-delay) ease-in-out infinite;
+}
+@keyframes adw-ny-explode {
+  0% { transform: rotate(var(--adw-ny-angle)) translateX(0) scale(.4); opacity: 0; }
+  8% { opacity: 1; }
+  38% { opacity: .97; }
+  65% { transform: rotate(var(--adw-ny-angle)) translateX(var(--adw-ny-radius)) scale(.5); opacity: 0; }
+  100% { transform: rotate(var(--adw-ny-angle)) translateX(var(--adw-ny-radius)) scale(.1); opacity: 0; }
+}
+@keyframes adw-ny-fall {
+  from { transform: translate(0, 0) rotate(0); }
+  to { transform: translate(var(--adw-ny-drift), 280px) rotate(330deg); opacity: .2; }
+}
+@keyframes adw-ny-star {
+  0%, 100% { opacity: .25; transform: scale(.7); }
+  50% { opacity: 1; transform: scale(1.2); }
+}
+@keyframes adw-ny-glow {
+  0%, 100% { text-shadow: 0 0 18px #f8c76f55; }
+  50% { text-shadow: 0 0 28px #ffd37cb0; }
+}
+@media (max-width: 760px) {
+  .adw-new-year-wish { min-height: 195px; padding: 24px; }
+  .adw-ny-content h2 { font-size: clamp(28px, 5.5vw, 38px); letter-spacing: -.8px; }
+  .adw-ny-content .adw-ny-copy { font-size: clamp(13px, 2.3vw, 15px); max-width: 440px; }
+  .adw-ny-burst { opacity: .6; }
+  .adw-ny-burst:nth-child(n+5), .adw-ny-burst i:nth-child(even), .adw-ny-flake:nth-of-type(n+23) { display: none; }
+}
+@media (max-width: 460px) {
+  .adw-ny-content .adw-ny-copy { max-width: 285px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .adw-ny-burst i, .adw-ny-flake, .adw-ny-star, .adw-ny-content h2 span { animation: none; }
+  .adw-ny-burst i { transform: rotate(var(--adw-ny-angle)) translateX(calc(var(--adw-ny-radius) * .7)); opacity: .5; }
+  .adw-ny-flake { display: none; }
+}
