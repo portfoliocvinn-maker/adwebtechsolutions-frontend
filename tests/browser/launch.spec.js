@@ -74,3 +74,28 @@ test('homepage and portfolio group the six advertised websites',async({page})=>{
  await expect(page.getByRole('region',{name:'Personal Branding & Portfolios',exact:true})).toBeVisible();
  expect(await page.locator('body').evaluate(el=>el.scrollWidth<=el.clientWidth)).toBeTruthy();
 });
+
+test('New Year wishes appear below header only during the IST window and disappear on an open page',async({page})=>{
+ await page.setViewportSize({width:390,height:844});
+ await page.emulateMedia({reducedMotion:'reduce'});
+ await page.clock.install({time:new Date('2027-01-01T18:28:00Z')});
+ await page.goto('/');
+ const greeting=page.getByRole('region',{name:'Happy New Year 2027!'});
+ await expect(greeting).toBeVisible();
+ await expect(greeting.getByText('With warm wishes from Team ADWebTechSolutions')).toBeVisible();
+ await expect(page.locator('main').locator('section').first()).toHaveClass('adw-new-year-wish');
+ expect(await page.locator('body').evaluate(el=>el.scrollWidth<=el.clientWidth)).toBeTruthy();
+ await page.clock.fastForward(61000);
+ await expect(greeting).toHaveCount(0);
+ await expect(page.locator('#home h1')).toBeVisible();
+ await page.reload();
+ await expect(greeting).toHaveCount(0);
+});
+test('New Year greeting is absent before start and from other routes',async({page})=>{
+ await page.clock.setFixedTime(new Date('2026-12-31T18:29:59Z'));
+ await page.goto('/');
+ await expect(page.getByRole('region',{name:'Happy New Year 2027!'})).toHaveCount(0);
+ await page.clock.setFixedTime(new Date('2027-01-01T06:00:00Z'));
+ await page.goto('/portfolio');
+ await expect(page.getByRole('region',{name:'Happy New Year 2027!'})).toHaveCount(0);
+});
